@@ -41,7 +41,7 @@
 ## 1. Mise en place de l'environnement
 ### 1.1 Topologie du lab
 
-![/Images/LAB-SOC_EVE-NG-Topologie.png](https://github.com/xzion35/lab-soc-wazuh-eveng/blob/main/Images/LAB-SOC_EVE-NG-Topologie.png)
+![/Images/LAB-SOC_EVE-NG-Topologie.png](Images/LAB-SOC_EVE-NG-Topologie.png)
 
 ### 1.2 Tableau des machines
 | Machine         | Rôle                     | OS           | Adresse IP   | Credentials  |
@@ -87,7 +87,7 @@ L'accès au dashboard Wazuh depuis le poste de travail a été rendu possible vi
 > L'ensemble de ces règles sont mises en place pour des raisons pratiques à ne surtout pas reproduire en production.
 
 Exemple d'une redirection :
-![[LAB-SOC_NAT-rule-ssh.png]]
+![LAB-SOC_NAT-rule-ssh.png](Images/LAB-SOC_NAT-rule-ssh.png)
 ### 1.5 Informations utiles (bonus)
 
 #### pfSense
@@ -169,7 +169,7 @@ systemctl daemon-reload
 systemctl enable --now wazuh-agent
 ```
 
-![[LAB-SOC_AgentsPannel.png]]
+![LAB-SOC_AgentsPannel.png](Images/LAB-SOC_AgentsPannel.png)
 ### 3.2 Agent Wazuh sur Windows (win-user)
 
 L'agent a été installé via le MSI officiel en spécifiant l'adresse du manager :
@@ -223,7 +223,7 @@ Get-Service Sysmon64
 
 Une fois installé on peut vérifier la présence d'évenement dans l'observateur d'évenement `Application and Service Logs > Microsoft > Windows > Sysmon > Operational`
 
-![[LAB-SOC_EventsSysmon.png]]
+![LAB-SOC_EventsSysmon.png](Images/LAB-SOC_EventsSysmon.png)
 
 **Pourquoi la configuration SwiftOnSecurity ?**
 
@@ -332,8 +332,8 @@ hydra -L users.txt -P passwords.txt 192.168.0.13 ssh
 ```
 ### 4.4 Règle de détection Wazuh native
 
-![[LAB-SOC_Dashboard-Alert.png]]
-![[LAB-SOC_Rule40112.png]]
+![LAB-SOC_Dashboard-Alert.png](Images/LAB-SOC_Dashboard-Alert.png)
+![LAB-SOC_Rule40112.png](Images/LAB-SOC_Rule40112.png)
 
 La règle `5760` est déclenchée sur chaque échec d'authentification SSH. Elle sert de base à notre règle personnalisée.
 
@@ -394,18 +394,20 @@ systemctl restart wazuh-manager
 
 ### 4.7 Validation du blocage
 On relance le Brute Force SSH qui se fait interrompre.
-![[LAB-SOC_HydraFailed.png]]
+![LAB-SOC_HydraFailed.png](Images/LAB-SOC_HydraFailed.png)
 
 Les alertes suivantes sont observables dans `Threat Intelligence → Events` en filtrant sur `agent.name: linux-user` :
-![[LAB-SOC_Log-ruleID100001.png]]
+![LAB-SOC_Log-ruleID100001.png](Images/LAB-SOC_Log-ruleID100001.png)
 
 | Règle  | Description               | Déclencheur               |
 | ------ | ------------------------- | ------------------------- |
 | 5760   | SSH authentication failed | Chaque tentative échouée  |
 | 100001 | Brute force SSH détecté   | 5 échecs en 60 secondes   |
 | 651    | Active response triggered | Blocage firewall effectué |
+
 On peut également valider l'application du blocage en consultant la configuration `iptables` de l'hôte :
-![[LAB-SOC_ActiveResponses.png]]
+![LAB-SOC_ActiveResponses.png](Images/LAB-SOC_ActiveResponses.png)
+
 ## 5. Scénario 2 — ReverseShell et logs sysmon
 ### 5.2 Objectif
 

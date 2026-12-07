@@ -1,6 +1,6 @@
 # Lab SOC — Détection et réponse aux incidents sur EVE-NG
 
-> Mise en place d'un environnement de cybersécurité offensif et défensif sur EVE-NG, intégrant un SIEM Wazuh, des agents de supervision et deux scénarios d'attaque documentés de bout en bout. Lab réalisé dans un cadre personnel à des fins de formation en cybersécurité — environnement isolé, aucun système de production impliqué.
+> Mise en place d'un environnement de cybersécurité offensif et défensif sur EVE-NG, intégrant un SIEM Wazuh, des agents de supervision et deux scénarios d'attaque documentés de bout en bout. Lab réalisé dans un cadre personnel à des fins de formation en cybersécurité. Réalisé dans un environnement isolé, aucun système de production impliqué.
 
 ## Table des matières
 
@@ -599,5 +599,5 @@ L'application combinée de ces trois techniques a permis de **réduire significa
 
 ---
 
-*Lab réalisé dans un cadre personnel à des fins de formation en cybersécurité — environnement isolé, aucun système de production impliqué.*
+*Lab réalisé dans un cadre personnel à des fins de formation en cybersécurité. Réalisé dans un environnement isolé, aucun système de production impliqué.*
 
